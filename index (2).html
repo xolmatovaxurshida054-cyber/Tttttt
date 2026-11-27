@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iste’molchilarni ketma-ket ulash — 8-sinf fizika</title>
+<style>
+:root{--bg:#f3f6fc;--card:#fff;--ink:#1c2442;--mut:#5a6685;--line:#d8dfee;
+--blue:#2f6fed;--blueL:#e5eeff;--amber:#e08a00;--amberL:#fff3d6;--green:#12a06b;--greenL:#dcf6ea;
+--purple:#7a4bf0;--purpleL:#ede7ff;--red:#e0464c;--redL:#ffe6e7;--dark:#263159}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(160deg,#e3ecff 0%,#efe6ff 50%,#ddf4ea 100%) fixed;color:var(--ink);font:18px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hero{background:linear-gradient(135deg,#2f6fed,#7a4bf0);color:#fff;padding:22px 16px 18px;text-align:center}
+.hero h1{margin:0 0 4px;font-size:clamp(24px,5vw,34px);line-height:1.2}
+.hero p{margin:0;opacity:.92;font-size:16px}
+.tabs{position:sticky;top:0;z-index:20;display:flex;gap:6px;padding:8px;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{flex:1 0 auto;min-height:48px;padding:8px 14px;border:2px solid var(--line);background:#fff;border-radius:14px;font:600 16px/1.2 inherit;color:var(--mut);cursor:pointer}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+main{max-width:980px;margin:0 auto;padding:14px 12px 110px}
+.sec{display:none}.sec.on{display:block}
+h2{font-size:clamp(22px,4.5vw,28px);margin:6px 0 12px;line-height:1.25}
+h3{font-size:20px;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px;box-shadow:0 2px 8px rgba(28,36,66,.05)}
+.def{background:var(--blueL);border-left:6px solid var(--blue)}
+.gloss{background:var(--amberL);border-left:6px solid var(--amber)}
+.gloss ul{margin:6px 0 0;padding-left:20px}.gloss li{margin:4px 0}
+.mut{color:var(--mut)}
+.small{font-size:15px}
+.btn{min-height:48px;padding:10px 16px;border-radius:14px;border:2px solid var(--blue);background:#fff;color:var(--blue);font:700 16px/1.2 inherit;cursor:pointer}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.warn{border-color:var(--red);color:var(--red)}
+.btn.on{background:var(--blue);color:#fff}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+svg{display:block;width:100%;height:auto}
+.stage{background:#dfeafc;border:2px solid #b4cbf0;border-radius:14px;padding:4px}
+.stage.sch{background:#e4f5ec;border-color:#b3dfc6}
+.wire{stroke:#c1c9dc;stroke-width:8;stroke-linejoin:round;fill:none}
+.electron{fill:var(--blue);pointer-events:none}.electron.dim{opacity:.3}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}
+.tile{border-radius:14px;padding:10px 12px;text-align:center}
+.tile b{display:block;font-size:26px;line-height:1.2}
+.tile span{font-size:14px;color:var(--mut)}
+.t-i{background:var(--blueL)}.t-u{background:var(--amberL)}.t-r{background:var(--greenL)}.t-p{background:var(--purpleL)}
+.info{padding:10px 14px;border-radius:12px;background:#f0f3fa;margin:8px 0}
+.info.bad{background:var(--redL)}.info.good{background:var(--greenL)}
+ul.props{list-style:none;padding:0;margin:0}
+ul.props li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line)}
+ul.props li:last-child{border:0}
+ul.props .n{flex:0 0 34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:grid;place-items:center}
+.slider{margin:12px 0}
+.sl-head{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
+.val{font-size:24px;font-weight:800;color:var(--blue)}
+.sl-ctl{display:flex;align-items:center;gap:8px}
+.step{flex:0 0 48px;height:48px;border-radius:50%;border:2px solid var(--blue);background:#fff;color:var(--blue);font:800 26px/1 inherit;cursor:pointer}
+input[type=range]{flex:1;min-width:0;height:44px;background:transparent;-webkit-appearance:none;appearance:none;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:#cfd8ee}
+input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:#cfd8ee}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:var(--blue);border:4px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.35);margin-top:-12px}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--blue);border:4px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.35)}
+.laws{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:10px 0}
+.law{border-radius:16px;padding:12px 14px;border:2px solid transparent}
+.law h4{margin:0 0 2px;font-size:16px}
+.law .f{font-size:26px;font-weight:800;margin:2px 0}
+.law .num{font-size:19px;font-weight:700;word-break:break-word}
+.law .ok{font-size:14px;margin-top:2px}
+.l-i{background:var(--blueL);border-color:var(--blue)}.l-u{background:var(--amberL);border-color:var(--amber)}
+.l-r{background:var(--greenL);border-color:var(--green)}.l-o{background:var(--purpleL);border-color:var(--purple)}
+.check{background:#fff;border:2px dashed var(--purple)}
+.check ol{margin:6px 0;padding-left:0;list-style:none}
+.check li{padding:7px 10px;margin:5px 0;border-radius:10px;background:#f6f3ff;font-size:18px;font-variant-numeric:tabular-nums;word-break:break-word}
+.check li b{color:var(--purple)}
+table{width:100%;border-collapse:collapse;font-size:17px}
+th,td{border:1px solid var(--line);padding:8px 8px;text-align:center}
+th{background:var(--blueL)}
+td.fm{font-weight:700;text-align:left}
+.tw{overflow-x:auto}
+.prob .lvl{display:inline-block;padding:2px 12px;border-radius:99px;font-size:14px;font-weight:700;color:#fff}
+.lvl.easy{background:var(--green)}.lvl.mid{background:var(--amber)}.lvl.hard{background:var(--red)}
+.prob .head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.ans{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.ans input{width:130px;min-height:48px;font:700 20px inherit;padding:6px 12px;border:2px solid var(--line);border-radius:12px}
+.ans input:focus{outline:none;border-color:var(--blue)}
+.res{font-weight:800;padding:6px 0}.res.ok{color:var(--green)}.res.no{color:var(--red)}
+.sol{display:none;background:#f6f8fd;border-radius:12px;padding:8px 14px;margin-top:8px}
+.sol.show{display:block}.sol ol{margin:4px 0;padding-left:22px}.sol li{margin:4px 0}
+.apps{display:grid;gap:14px}
+.quiz .q{margin:0 0 14px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.opt{display:flex;gap:10px;align-items:center;min-height:48px;padding:6px 12px;margin:6px 0;border:2px solid var(--line);border-radius:12px;cursor:pointer}
+.opt input{width:22px;height:22px;flex:0 0 auto}
+.opt.right{border-color:var(--green);background:var(--greenL)}.opt.wrong{border-color:var(--red);background:var(--redL)}
+.score{font-size:24px;font-weight:800;text-align:center;padding:12px;border-radius:14px;background:var(--purpleL);display:none}
+.nextrow{display:flex;justify-content:space-between;gap:8px;margin:14px 0}
+#pause{position:fixed;right:12px;bottom:12px;z-index:30;min-height:54px;padding:0 20px;border-radius:30px;border:0;background:var(--dark);color:#fff;font:700 17px inherit;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer}
+#pause.p{background:var(--amber)}
+@media (max-width:480px){body{font-size:17px}.law .f{font-size:23px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>⚡ Iste’molchilarni ketma-ket ulash</h1>
+  <p>8-sinf · Fizika · Elektr zanjirlari</p>
+</header>
+<nav class="tabs" id="tabs">
+  <button data-t="1" class="on">1 · Ketma-ket ulash</button>
+  <button data-t="2">2 · I, U, R bogʻlanishi</button>
+  <button data-t="3">3 · Masalalar va qoʻllanish</button>
+</nav>
+
+<main>
+<!-- ===================== 1-BO'LIM ===================== -->
+<section class="sec on" id="sec1">
+  <h2>1. Ketma-ket ulash va uning xususiyatlari</h2>
+
+  <div class="card gloss">
+    <h3>📖 Yangi soʻzlar</h3>
+    <ul>
+      <li><b>Zanjir</b> — batareya, sim, kalit va lampochkalardan iborat yopiq yoʻl. Tok faqat yopiq yoʻldan oʻtadi.</li>
+      <li><b>Iste’molchi</b> — elektr energiyasidan foydalanadigan asbob. Masalan: lampochka, rezistor.</li>
+      <li><b>Elektron</b> — juda kichik zaryadli zarracha. Simda elektronlar harakatlanib, elektr tokini hosil qiladi.</li>
+    </ul>
+  </div>
+
+  <div class="card def">
+    <h3>🔗 Ta’rif</h3>
+    <p style="margin:0"><b>Ketma-ket ulash</b> — iste’molchilar bir-biridan keyin, zanjirning <b>bitta yoʻlida</b> ulanadi. Zanjirda <b>tarmoqlanish yoʻq</b>. Elektronlar hamma iste’molchilardan birin-ketin oʻtadi.</p>
+  </div>
+
+  <div class="card">
+    <h3>🧪 Simulyatsiya: lampochkani uzib koʻr</h3>
+    <p class="mut small" style="margin:0 0 6px">Ko‘k nuqtalar — elektronlar. Ular batareyaning “−” qutbidan chiqib, “+” qutbiga qaytadi.</p>
+    <div class="row" id="s1count"></div>
+    <div class="stage"><svg id="s1svg" viewBox="0 0 640 300" role="img" aria-label="Ketma-ket zanjir: batareya, kalit va lampochkalar"></svg></div>
+    <div class="row">
+      <button class="btn primary" id="s1sw">Kalitni oʻchirish</button>
+      <span id="s1breaks" style="display:contents"></span>
+    </div>
+    <div class="tiles">
+      <div class="tile t-i"><b id="s1I">—</b><span>Tok kuchi I</span></div>
+      <div class="tile t-u"><b id="s1U">—</b><span>Har bir lampochkadagi kuchlanish</span></div>
+      <div class="tile t-p"><b id="s1B">—</b><span>Lampochkalar</span></div>
+    </div>
+    <div class="info" id="s1msg"></div>
+  </div>
+
+  <div class="card">
+    <h3>✅ Ketma-ket ulashning xususiyatlari</h3>
+    <ul class="props">
+      <li><span class="n">1</span><div><b>Zanjir bitta yoʻldan iborat.</b> Tok oldida tanlov yoʻq: u hamma iste’molchidan oʻtadi.</div></li>
+      <li><span class="n">2</span><div><b>Bittasi uzilsa, hammasi ishlamaydi.</b> Yoʻl uzilgan joyda tok toʻxtaydi.</div></li>
+      <li><span class="n">3</span><div><b>Lampochka qancha koʻp boʻlsa, har biri shuncha xira yonadi.</b> Batareya kuchlanishi ular orasida boʻlinadi, tok kuchi esa kamayadi.</div></li>
+      <li><span class="n">4</span><div><b>Tok kuchi hamma joyda bir xil.</b> Elektronlar zanjirning biror joyida toʻplanib qolmaydi.</div></li>
+    </ul>
+  </div>
+  <div class="nextrow"><span></span><button class="btn primary" data-go="2">2-boʻlim →</button></div>
+</section>
+
+<!-- ===================== 2-BO'LIM ===================== -->
+<section class="sec" id="sec2">
+  <h2>2. Tok kuchi, kuchlanish va qarshilik</h2>
+
+  <div class="card gloss">
+    <h3>📖 Yangi soʻzlar</h3>
+    <ul>
+      <li><b>Tok kuchi (I)</b> — simdan qancha elektr zaryadi oqib oʻtayotganini koʻrsatadi. Birligi: <b>amper (A)</b>. Ampermetr bilan oʻlchanadi.</li>
+      <li><b>Kuchlanish (U)</b> — tokni harakatga keltiruvchi “itarish kuchi”. Birligi: <b>volt (V)</b>. Voltmetr bilan oʻlchanadi.</li>
+      <li><b>Qarshilik (R)</b> — oʻtkazgich tokka koʻrsatadigan toʻsiq. Birligi: <b>om (Ω)</b>.</li>
+      <li><b>Rezistor</b> — aniq qarshilikka ega detal.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>🎛 Simulyatsiya</h3>
+    <div class="slider"><div class="sl-head"><span>Batareya kuchlanishi <b>U</b></span><span class="val" id="v-U">12 V</span></div>
+      <div class="sl-ctl"><button class="step" data-k="U" data-d="-1" aria-label="U kamaytirish">−</button><input type="range" id="sl-U" min="1" max="24" step="1" value="12"><button class="step" data-k="U" data-d="1" aria-label="U oshirish">+</button></div></div>
+    <div class="slider"><div class="sl-head"><span>1-rezistor qarshiligi <b>R₁</b></span><span class="val" id="v-R1">10 Ω</span></div>
+      <div class="sl-ctl"><button class="step" data-k="R1" data-d="-1" aria-label="R1 kamaytirish">−</button><input type="range" id="sl-R1" min="1" max="50" step="1" value="10"><button class="step" data-k="R1" data-d="1" aria-label="R1 oshirish">+</button></div></div>
+    <div class="slider"><div class="sl-head"><span>2-rezistor qarshiligi <b>R₂</b></span><span class="val" id="v-R2">20 Ω</span></div>
+      <div class="sl-ctl"><button class="step" data-k="R2" data-d="-1" aria-label="R2 kamaytirish">−</button><input type="range" id="sl-R2" min="1" max="50" step="1" value="20"><button class="step" data-k="R2" data-d="1" aria-label="R2 oshirish">+</button></div></div>
+
+    <div class="stage"><svg id="s2svg" viewBox="0 0 640 320" role="img" aria-label="Ikkita rezistor ketma-ket, ampermetr va voltmetrlar"></svg></div>
+    <div class="info" id="s2hint">Slayderni siljit va elektronlar tezligiga, ko‘rsatkichlarga qara!</div>
+
+    <div class="tiles">
+      <div class="tile t-i"><b id="m-I"></b><span>Tok kuchi I (ampermetr)</span></div>
+      <div class="tile t-u"><b id="m-U1"></b><span>U₁ (1-voltmetr)</span></div>
+      <div class="tile t-u"><b id="m-U2"></b><span>U₂ (2-voltmetr)</span></div>
+      <div class="tile t-u"><b id="m-U"></b><span>Umumiy U</span></div>
+      <div class="tile t-r"><b id="m-R"></b><span>Umumiy R</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📐 Ketma-ket ulash qonuniyatlari</h3>
+    <div class="laws">
+      <div class="law l-i"><h4>1-qonun · Tok kuchi</h4><div class="f">I = I₁ = I₂</div><div class="num" id="c-I"></div><div class="ok mut">Hamma joyda tok kuchi bir xil.</div></div>
+      <div class="law l-u"><h4>2-qonun · Kuchlanish</h4><div class="f">U = U₁ + U₂</div><div class="num" id="c-U"></div><div class="ok mut">Kuchlanishlar qoʻshiladi.</div></div>
+      <div class="law l-r"><h4>3-qonun · Qarshilik</h4><div class="f">R = R₁ + R₂</div><div class="num" id="c-R"></div><div class="ok mut">Qarshiliklar qoʻshiladi.</div></div>
+      <div class="law l-o"><h4>Om qonuni</h4><div class="f">I = U / R</div><div class="num" id="c-O"></div><div class="ok mut">Tok kuchi kuchlanishga toʻgʻri, qarshilikka teskari proporsional.</div></div>
+    </div>
+  </div>
+
+  <div class="card check">
+    <h3>🔍 Tekshirib koʻr</h3>
+    <p class="mut small" style="margin:0">Slayderni oʻzgartirsang, formulalarga qoʻyilgan sonlar ham jonli oʻzgaradi.</p>
+    <ol id="chk"></ol>
+    <p class="mut small" style="margin:4px 0 0">Eslatma: sonlar 2 xona aniqlikda yaxlitlanadi; hisob aniq qiymatlar bilan bajariladi, shuning uchun ±0,01 farq boʻlishi mumkin (“≈”).</p>
+  </div>
+  <div class="nextrow"><button class="btn" data-go="1">← 1-boʻlim</button><button class="btn primary" data-go="3">3-boʻlim →</button></div>
+</section>
+
+<!-- ===================== 3-BO'LIM ===================== -->
+<section class="sec" id="sec3">
+  <h2>3. Formulalar, masalalar va qoʻllanilishi</h2>
+
+  <div class="card">
+    <h3>📋 Formulalar jadvali</h3>
+    <div class="tw"><table>
+      <tr><th>Kattalik</th><th>Belgisi</th><th>Oʻlchov birligi</th><th>Formula</th></tr>
+      <tr><td>Tok kuchi</td><td>I</td><td>amper (A)</td><td class="fm">I = U / R<br>I = I₁ = I₂</td></tr>
+      <tr><td>Kuchlanish</td><td>U</td><td>volt (V)</td><td class="fm">U = I · R<br>U = U₁ + U₂</td></tr>
+      <tr><td>Qarshilik</td><td>R</td><td>om (Ω)</td><td class="fm">R = U / I<br>R = R₁ + R₂</td></tr>
+    </table></div>
+  </div>
+
+  <h2 style="margin-top:18px">✏️ Masalalar <span class="mut small" id="solved"></span></h2>
+  <div id="probs"></div>
+
+  <h2 style="margin-top:18px">🏠 Amaliy qoʻllanilishi</h2>
+  <div class="apps">
+    <div class="card">
+      <h3>🎄 1. Yangi yil gulchambari</h3>
+      <p class="mut" style="margin:0 0 6px">Gulchambarda lampochkalar ketma-ket ulangan. <b>Biror lampochkani bos</b> — u kuyadi. Nima boʻlishini koʻr!</p>
+      <div class="stage"><svg id="a1svg" viewBox="0 0 640 240" role="img" aria-label="Gulchambar"></svg></div>
+      <div class="info" id="a1msg"></div>
+      <div class="row"><button class="btn" id="a1reset">🔄 Tiklash</button></div>
+    </div>
+    <div class="card">
+      <h3>🛡 2. Kalit va saqlagich (predohranitel)</h3>
+      <p class="mut" style="margin:0 0 6px"><b>Kalit</b> zanjirni ochadi va yopadi. <b>Saqlagich</b> — ingichka sim: tok juda oshib ketsa, u eriydi va zanjirni uzadi. Shu tarzda yongʻindan saqlaydi. Ular zanjirga <b>ketma-ket</b> ulanadi.</p>
+      <div class="stage"><svg id="a2svg" viewBox="0 0 640 260" role="img" aria-label="Kalit va saqlagich"></svg></div>
+      <div class="info" id="a2msg"></div>
+      <div class="row">
+        <button class="btn primary" id="a2key">Kalitni oʻchirish</button>
+        <button class="btn warn" id="a2short">⚡ Qisqa tutashuv</button>
+        <button class="btn" id="a2fix">🔧 Saqlagichni almashtirish</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>🔦 3. Ketma-ket ulangan batareyalar</h3>
+      <p class="mut" style="margin:0 0 6px">Chiroq va pultlarda batareyalar ketma-ket qoʻyiladi — kuchlanishlar qoʻshiladi. Har bir batareya 1,5 V. Pultda odatda 2 ta: 1,5 V + 1,5 V = 3 V.</p>
+      <div class="stage"><svg id="a3svg" viewBox="0 0 640 260" role="img" aria-label="Ketma-ket batareyalar"></svg></div>
+      <div class="row" id="a3count"></div>
+      <div class="row"><button class="btn warn" id="a3rev">↔ Bittasini teskari qoʻy</button></div>
+      <div class="info" id="a3msg"></div>
+    </div>
+  </div>
+
+  <h2 style="margin-top:18px">📝 Mini-test</h2>
+  <div class="card quiz">
+    <div id="quiz"></div>
+    <div class="row"><button class="btn primary" id="qcheck">Natijani koʻrish</button><button class="btn" id="qreset">Qaytadan</button></div>
+    <div class="score" id="qscore"></div>
+  </div>
+  <div class="nextrow"><button class="btn" data-go="2">← 2-boʻlim</button><button class="btn" data-go="1">Boshiga qaytish ↑</button></div>
+</section>
+</main>
+
+<button id="pause" aria-label="Animatsiyani toʻxtatish">⏸ Toʻxtat</button>
+
+<script>
+'use strict';
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in (attrs||{}))e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function txt(parent,x,y,s,size,fill,anchor,weight){const t=el('text',{x:x,y:y,'font-size':size||18,fill:fill||'#1c2442','text-anchor':anchor||'middle','font-weight':weight||700,'font-family':'system-ui,sans-serif'},parent);t.textContent=s;return t;}
+const BG='#dfeafc',BG2='#e4f5ec';
+const fmt=(x,d=2)=>Number(x).toFixed(d).replace('.',',');
+const eq=(a,b)=>Math.abs(a-b)<1e-9?'=':'≈';
+
+/* ---------- animatsiya mexanizmi ---------- */
+class Loop{
+  constructor(pts){this.pts=pts;this.seg=[];let L=0;
+    for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length];const l=Math.hypot(b[0]-a[0],b[1]-a[1]);this.seg.push([L,l]);L+=l;}
+    this.L=L;}
+  at(s){s=((s%this.L)+this.L)%this.L;
+    for(let i=0;i<this.seg.length;i++){const st=this.seg[i][0],l=this.seg[i][1];
+      if(s<=st+l){const a=this.pts[i],b=this.pts[(i+1)%this.pts.length],t=(s-st)/l;return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];}}
+    return this.pts[0];}
+}
+class Flow{
+  constructor(g,loop,n){this.loop=loop;this.n=n;this.off=0;this.c=[];
+    for(let i=0;i<n;i++)this.c.push(el('circle',{r:5,'class':'electron'},g));this.draw();}
+  step(dt,v){this.off+=v*dt;this.draw();}
+  draw(){const sp=this.loop.L/this.n;this.c.forEach((c,i)=>{const p=this.loop.at(this.off+i*sp);c.setAttribute('cx',p[0].toFixed(1));c.setAttribute('cy',p[1].toFixed(1));});}
+  dim(d){this.c.forEach(c=>c.classList.toggle('dim',d));}
+}
+const scenes=[];let paused=false,lastT=performance.now();
+function frame(t){
+  const dt=Math.min(0.05,(t-lastT)/1000);lastT=t;
+  if(!paused)scenes.forEach(s=>{if(s.el.getClientRects().length)s.update(dt);});
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+$('#pause').addEventListener('click',function(){
+  paused=!paused;this.classList.toggle('p',paused);
+  this.textContent=paused?'▶ Davom ettir':'⏸ Toʻxtat';
+});
+
+/* ---------- umumiy chizma qismlari ---------- */
+function battery(g,x,y,w,h){ // yuqori — “−”, pastki — “+” (vertikal)
+  el('rect',{x:x-w/2,y:y-h/2,width:w,height:h,rx:8,fill:'#263159'},g);
+  txt(g,x,y-h/2+28,'−',30,'#fff');txt(g,x,y+h/2-10,'+',28,'#fff');
+}
+function bulb(g,x,y,b,color){ // b: 0..1
+  color=color||'#ffc928';
+  if(b>0)el('circle',{cx:x,cy:y,r:28+26*b,fill:color,opacity:(0.45*b).toFixed(2)},g);
+  el('circle',{cx:x,cy:y,r:26,fill:color,'fill-opacity':(0.1+0.9*b).toFixed(2),stroke:'#4a5578','stroke-width':3},g);
+  el('path',{d:`M${x-13} ${y+9} L${x-6} ${y-7} L${x} ${y+9} L${x+6} ${y-7} L${x+13} ${y+9}`,stroke:b>0?'#b25e00':'#4a5578','stroke-width':3,fill:'none','stroke-linejoin':'round'},g);
+}
+function bulbBroken(g,x,y){ // yuqoriga koʻtarilgan, uzilgan lampochka
+  el('rect',{x:x-36,y:y-9,width:72,height:18,fill:BG},g);
+  el('circle',{cx:x-36,cy:y,r:6,fill:'#4a5578'},g);el('circle',{cx:x+36,cy:y,r:6,fill:'#4a5578'},g);
+  const yy=y-52;
+  el('circle',{cx:x,cy:yy,r:26,fill:'#f3f6fc',stroke:'#9aa3bd','stroke-width':3,'stroke-dasharray':'6 5'},g);
+  el('path',{d:`M${x-13} ${yy+9} L${x-6} ${yy-7} L${x} ${yy+9} L${x+6} ${yy-7} L${x+13} ${yy+9}`,stroke:'#9aa3bd','stroke-width':3,fill:'none'},g);
+  txt(g,x,yy+46,'uzilgan',15,'#e0464c');
+}
+function sw(g,x,y,closed){
+  el('rect',{x:x-36,y:y-12,width:72,height:24,fill:BG},g);
+  el('circle',{cx:x-30,cy:y,r:6,fill:'#263159'},g);el('circle',{cx:x+30,cy:y,r:6,fill:'#263159'},g);
+  if(closed)el('line',{x1:x-30,y1:y,x2:x+30,y2:y,stroke:'#263159','stroke-width':6,'stroke-linecap':'round'},g);
+  else el('line',{x1:x-30,y1:y,x2:x+20,y2:y-34,stroke:'#263159','stroke-width':6,'stroke-linecap':'round'},g);
+  txt(g,x,y+38,'Kalit',16,'#5a6685');
+}
+
+/* =====================================================
+   1-BO'LIM
+   ===================================================== */
+(function(){
+  const svg=$('#s1svg');
+  const gW=el('g',{},svg),gP=el('g',{},svg),gE=el('g',{},svg),gT=el('g',{},svg);
+  const loop=new Loop([[80,250],[80,90],[560,90],[560,250]]);
+  const flow=new Flow(gE,loop,44);
+  const XS={1:[320],2:[230,410],3:[190,320,450]};
+  let n=3,swOn=true,broken=[false,false,false];
+  const closed=()=>swOn&&!broken.slice(0,n).some(Boolean);
+  const Icur=()=>closed()?1/n:0;      // U=6 V, har bir lampochka 6 Ω → I = 6/(6n)
+  let speed=0;
+
+  function render(){
+    gW.innerHTML='';gP.innerHTML='';gT.innerHTML='';
+    el('path',{d:'M80 250 L80 90 L560 90 L560 250 Z','class':'wire'},gW);
+    const cl=closed(),b=cl?1/n:0;
+    for(let i=0;i<n;i++){
+      const x=XS[n][i];
+      if(broken[i])bulbBroken(gT,x,90);else bulb(gP,x,90,b);
+      txt(gT,x,broken[i]?132:44,(i+1)+'-lampochka',15,'#5a6685');
+    }
+    battery(gT,80,170,48,84);txt(gT,50,175,'6 V',18,'#263159','end');
+    sw(gT,320,250,swOn);
+    flow.dim(!cl);
+    // ma'lumot
+    const I=Icur();
+    $('#s1I').textContent=fmt(I)+' A';
+    $('#s1U').textContent=cl?fmt(6/n)+' V':'0,00 V';
+    $('#s1B').textContent=!cl?'oʻchgan':(n===1?'yorqin':(n===2?'xira':'juda xira'));
+    const m=$('#s1msg');
+    if(cl){
+      m.className='info good';
+      m.innerHTML=n===1?'Zanjir yopiq. Bitta lampochkaga <b>butun batareya kuchlanishi (6 V)</b> tushadi — u eng yorqin yonadi.'
+        :`Zanjir yopiq. Batareya kuchlanishi (6 V) <b>${n} ta lampochka orasida boʻlinadi</b>: har biriga ${fmt(6/n)} V toʻgʻri keladi. Qarshilik oshgani uchun tok kuchi kamaydi — lampochkalar <b>xiraroq</b> yonadi.`;
+    }else{
+      m.className='info bad';
+      m.innerHTML=swOn?'<b>Zanjir uzildi!</b> Yoʻl bitta, tarmoqlanish yoʻq. Uzilgan joydan elektronlar oʻta olmaydi, shuning uchun <b>butun zanjirda tok yoʻq</b> — hamma lampochkalar oʻchdi.'
+        :'<b>Kalit ochiq.</b> Zanjir uzilgan, tok yoʻq — hamma lampochkalar oʻchgan.';
+    }
+    $('#s1sw').textContent=swOn?'Kalitni oʻchirish':'Kalitni ulash';
+    // tugmalar
+    const bx=$('#s1breaks');bx.innerHTML='';
+    for(let i=0;i<n;i++){
+      const bt=document.createElement('button');bt.className='btn warn';
+      bt.textContent=broken[i]?`💡 ${i+1}-lampochkani ulash`:`✂️ ${i+1}-lampochkani uzish`;
+      bt.onclick=()=>{broken[i]=!broken[i];render();};bx.appendChild(bt);
+    }
+    $$('#s1count button').forEach(bt=>bt.classList.toggle('on',+bt.dataset.n===n));
+  }
+  const cnt=$('#s1count');
+  [1,2,3].forEach(k=>{const bt=document.createElement('button');bt.className='btn';bt.dataset.n=k;bt.textContent=k+' ta lampochka';
+    bt.onclick=()=>{n=k;broken=[false,false,false];render();};cnt.appendChild(bt);});
+  $('#s1sw').onclick=()=>{swOn=!swOn;render();};
+  scenes.push({el:svg,update(dt){speed=closed()?50+110*Icur():0;flow.step(dt,speed);}});
+  render();
+})();
+
+/* =====================================================
+   2-BO'LIM
+   ===================================================== */
+(function(){
+  const svg=$('#s2svg');
+  const gW=el('g',{},svg),gP=el('g',{},svg),gE=el('g',{},svg),gT=el('g',{},svg);
+  const loop=new Loop([[70,250],[70,80],[570,80],[570,250]]);
+  const flow=new Flow(gE,loop,40);
+  el('path',{d:'M70 250 L70 80 L570 80 L570 250 Z','class':'wire'},gW);
+  // voltmetr simlari
+  [[230,170],[410,170]].forEach(p=>{
+    el('line',{x1:p[0]-40,y1:98,x2:p[0]-22,y2:p[1]-32,stroke:'#b9c2d8','stroke-width':3,'stroke-dasharray':'5 4'},gW);
+    el('line',{x1:p[0]+40,y1:98,x2:p[0]+22,y2:p[1]-32,stroke:'#b9c2d8','stroke-width':3,'stroke-dasharray':'5 4'},gW);
+  });
+  // rezistorlar
+  [[230,'R1'],[410,'R2']].forEach(r=>{
+    el('rect',{x:r[0]-45,y:62,width:90,height:36,rx:6,fill:'#dcf6ea',stroke:'#12a06b','stroke-width':4},gP);
+  });
+  const tR1=txt(gT,230,48,'',21,'#0b7a50'),tR2=txt(gT,410,48,'',21,'#0b7a50');
+  battery(gT,70,165,48,84);
+  const tUb1=txt(gT,100,160,'U =',19,'#b36b00','start'),tUb=txt(gT,100,184,'',19,'#b36b00','start');
+  // ampermetr
+  el('circle',{cx:320,cy:250,r:38,fill:'#fff',stroke:'#2f6fed','stroke-width':5},gT);
+  txt(gT,320,243,'A',20,'#2f6fed');const tA=txt(gT,320,267,'',16,'#1c2442');
+  // voltmetrlar
+  [[230,170,'V₁'],[410,170,'V₂']].forEach(p=>{
+    el('circle',{cx:p[0],cy:p[1],r:42,fill:'#fff',stroke:'#e08a00','stroke-width':5},gT);
+    txt(gT,p[0],p[1]-8,p[2],20,'#b36b00');
+  });
+  const tV1=txt(gT,230,188,'',17,'#1c2442'),tV2=txt(gT,410,188,'',17,'#1c2442');
+
+  const S={U:12,R1:10,R2:20};
+  const NAMES={U:'Kuchlanish (U)',R1:'R₁',R2:'R₂'};
+  let speed=0,prev=null;
+  const calc=()=>{const R=S.R1+S.R2,I=S.U/R;return{R,I,U1:I*S.R1,U2:I*S.R2};};
+  function update2(changed){
+    const c=calc();
+    $('#v-U').textContent=S.U+' V';$('#v-R1').textContent=S.R1+' Ω';$('#v-R2').textContent=S.R2+' Ω';
+    tR1.textContent='R₁ = '+S.R1+' Ω';tR2.textContent='R₂ = '+S.R2+' Ω';tUb.textContent=S.U+' V';
+    tA.textContent=fmt(c.I)+' A';tV1.textContent=fmt(c.U1)+' V';tV2.textContent=fmt(c.U2)+' V';
+    $('#m-I').textContent=fmt(c.I)+' A';$('#m-U1').textContent=fmt(c.U1)+' V';$('#m-U2').textContent=fmt(c.U2)+' V';
+    $('#m-U').textContent=fmt(S.U)+' V';$('#m-R').textContent=S.R1+S.R2+' Ω';
+    // qonunlar
+    const I=fmt(c.I)+' A';
+    $('#c-I').textContent=`${I} = ${I} = ${I}`;
+    $('#c-U').textContent=`${fmt(S.U)} V ${eq(Math.round(c.U1*100)/100+Math.round(c.U2*100)/100,S.U)} ${fmt(c.U1)} V + ${fmt(c.U2)} V`;
+    $('#c-R').textContent=`${c.R} Ω = ${S.R1} Ω + ${S.R2} Ω`;
+    $('#c-O').textContent=`I = ${S.U} V / ${c.R} Ω ${eq(Math.round(c.I*100)/100,c.I)} ${I}`;
+    // tekshiruv paneli
+    const Ir=Math.round(c.I*100)/100,sg=eq(Ir,c.I);
+    const e1=eq(Ir*S.R1,c.U1),e2=eq(Ir*S.R2,c.U2);
+    const sumOK=Math.abs(Math.round(c.U1*100)/100+Math.round(c.U2*100)/100-S.U)<0.0049;
+    $('#chk').innerHTML=[
+      `<b>R</b> = R₁ + R₂ = ${S.R1} + ${S.R2} = <b>${c.R} Ω</b>`,
+      `<b>I</b> = U / R = ${S.U} / ${c.R} ${sg} <b>${fmt(c.I)} A</b>`,
+      `<b>U₁</b> = I · R₁ = ${fmt(c.I)} · ${S.R1} ${e1==='='?'=':'≈'} <b>${fmt(c.U1)} V</b>`,
+      `<b>U₂</b> = I · R₂ = ${fmt(c.I)} · ${S.R2} ${e2==='='?'=':'≈'} <b>${fmt(c.U2)} V</b>`,
+      `<b>U₁ + U₂</b> = ${fmt(c.U1)} + ${fmt(c.U2)} ${sumOK?'=':'≈'} ${fmt(S.U)} V = <b>U</b> ✓`
+    ].map(s=>`<li>${s}</li>`).join('');
+    speed=25+55*Math.sqrt(c.I);
+    // izoh
+    if(changed&&prev){
+      const up=(a,b)=>a>b;let m='';
+      if(changed==='U')m=`U ${up(S.U,prev.U)?'↑':'↓'} → I = U/R ${up(S.U,prev.U)?'↑':'↓'} → elektronlar ${up(S.U,prev.U)?'tezlashdi':'sekinlashdi'}.`;
+      else{const o=prev[changed],d=up(S[changed],o);m=`${NAMES[changed]} ${d?'↑':'↓'} → umumiy R ${d?'↑':'↓'} → I = U/R ${d?'↓':'↑'} → elektronlar ${d?'sekinlashdi':'tezlashdi'}.`;}
+      $('#s2hint').innerHTML='👉 '+m;
+    }
+    prev=Object.assign({},S);
+  }
+  function setVal(k,v){const inp=$('#sl-'+k);v=Math.max(+inp.min,Math.min(+inp.max,Math.round(v)));inp.value=v;S[k]=v;update2(k);}
+  ['U','R1','R2'].forEach(k=>$('#sl-'+k).addEventListener('input',e=>setVal(k,+e.target.value)));
+  $$('#sec2 .step').forEach(b=>b.addEventListener('click',()=>setVal(b.dataset.k,S[b.dataset.k]+ +b.dataset.d)));
+  scenes.push({el:svg,update(dt){flow.step(dt,speed);}});
+  update2();
+})();
+
+/* =====================================================
+   3-BO'LIM: masalalar
+   ===================================================== */
+function scheme(o){
+  const W=320,H=150,svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Zanjir sxemasi'});
+  const g=el('g',{},svg),X0=34,X1=290,Y0=48,Y1=126;
+  el('path',{d:`M${X0} ${Y1} L${X0} 100 M${X0} 82 L${X0} ${Y0} L${X1} ${Y0} L${X1} ${Y1} L${X0} ${Y1}`,stroke:'#263159','stroke-width':3,fill:'none','stroke-linejoin':'round'},g);
+  // batareya: uzun chiziq (+), qisqa qalin chiziq (−)
+  el('line',{x1:X0-15,y1:82,x2:X0+15,y2:82,stroke:'#263159','stroke-width':2.5},g);
+  el('line',{x1:X0-8,y1:100,x2:X0+8,y2:100,stroke:'#263159','stroke-width':6},g);
+  txt(g,X0-24,87,'+',14,'#263159');txt(g,X0-24,106,'−',16,'#263159');
+  txt(g,(X0+X1)/2,Y1+19,o.U,15,'#b36b00');
+  const m=o.items.length;
+  o.items.forEach((it,k)=>{
+    const x=X0+(X1-X0)*(k+1)/(m+1);it.x=x;
+    if(it.t==='r'){el('rect',{x:x-22,y:Y0-10,width:44,height:20,fill:'#dcf6ea',stroke:'#12a06b','stroke-width':3},g);}
+    else if(it.t==='l'){el('circle',{cx:x,cy:Y0,r:13,fill:'#fff3d6',stroke:'#4a5578','stroke-width':3},g);
+      el('path',{d:`M${x-9} ${Y0-9} L${x+9} ${Y0+9} M${x+9} ${Y0-9} L${x-9} ${Y0+9}`,stroke:'#4a5578','stroke-width':2.5},g);}
+    else{el('rect',{x:x-16,y:Y0-6,width:32,height:12,fill:BG2},g);txt(g,x,Y0+6,'···',20,'#263159');}
+    if(it.l)txt(g,x,Y0-18,it.l,13,'#0b7a50');
+  });
+  if(o.volt!==undefined){
+    const it=o.items[o.volt.i],cy=92;
+    el('line',{x1:it.x-22,y1:Y0,x2:it.x-10,y2:cy-12,stroke:'#e08a00','stroke-width':2,'stroke-dasharray':'4 3'},g);
+    el('line',{x1:it.x+22,y1:Y0,x2:it.x+10,y2:cy-12,stroke:'#e08a00','stroke-width':2,'stroke-dasharray':'4 3'},g);
+    el('circle',{cx:it.x,cy:cy,r:13,fill:'#fff',stroke:'#e08a00','stroke-width':3},g);txt(g,it.x,cy+5,'V',14,'#b36b00');
+    txt(g,it.x+18,cy+5,o.volt.l,14,'#b36b00','start');
+  }
+  return svg;
+}
+const PROBS=[
+ {lvl:'easy',name:'Oson',text:'Ikkita rezistor ketma-ket ulangan. Zanjirning umumiy qarshiligini toping.',
+  given:['R₁ = 4 Ω','R₂ = 6 Ω'],find:'R — ? (Ω)',ans:10,unit:'Ω',
+  sch:{U:'U = ?',items:[{t:'r',l:'4 Ω'},{t:'r',l:'6 Ω'}]},
+  steps:['Ketma-ket ulashda qarshiliklar qoʻshiladi: R = R₁ + R₂.','R = 4 Ω + 6 Ω = 10 Ω.','Javob: R = 10 Ω.']},
+ {lvl:'easy',name:'Oson',text:'Zanjir 12 V li batareyaga ulangan. Unda R₁ = 10 Ω va R₂ = 20 Ω rezistorlar ketma-ket ulangan. Zanjirdagi tok kuchini toping.',
+  given:['U = 12 V','R₁ = 10 Ω','R₂ = 20 Ω'],find:'I — ? (A)',ans:0.4,unit:'A',
+  sch:{U:'U = 12 V',items:[{t:'r',l:'10 Ω'},{t:'r',l:'20 Ω'}]},
+  steps:['Avval umumiy qarshilikni topamiz: R = R₁ + R₂ = 10 + 20 = 30 Ω.','Om qonuni: I = U / R.','I = 12 V / 30 Ω = 0,4 A.','Javob: I = 0,4 A.']},
+ {lvl:'mid',name:'Oʻrta',text:'Ketma-ket ulangan R₁ = 6 Ω va R₂ = 12 Ω rezistorlar 9 V li manbaga ulangan. 2-rezistordagi kuchlanish U₂ ni toping.',
+  given:['U = 9 V','R₁ = 6 Ω','R₂ = 12 Ω'],find:'U₂ — ? (V)',ans:6,unit:'V',
+  sch:{U:'U = 9 V',items:[{t:'r',l:'6 Ω'},{t:'r',l:'12 Ω'}]},
+  steps:['R = R₁ + R₂ = 6 + 12 = 18 Ω.','I = U / R = 9 / 18 = 0,5 A. Ketma-ket ulashda tok hamma joyda shu: I₂ = 0,5 A.','U₂ = I · R₂ = 0,5 A · 12 Ω = 6 V.','Tekshiruv: U₁ = 0,5 · 6 = 3 V; U₁ + U₂ = 3 + 6 = 9 V = U ✓.','Javob: U₂ = 6 V.']},
+ {lvl:'hard',name:'Qiyin',text:'Batareya kuchlanishi 24 V. Unga R₁ = 20 Ω va nomaʼlum R₂ rezistorlar ketma-ket ulangan. Voltmetr 1-rezistordagi kuchlanishni 8 V deb koʻrsatdi. R₂ qarshilikni toping.',
+  given:['U = 24 V','R₁ = 20 Ω','U₁ = 8 V'],find:'R₂ — ? (Ω)',ans:40,unit:'Ω',
+  sch:{U:'U = 24 V',items:[{t:'r',l:'20 Ω'},{t:'r',l:'R₂ = ?'}],volt:{i:0,l:'8 V'}},
+  steps:['1-rezistor uchun tokni topamiz: I = U₁ / R₁ = 8 / 20 = 0,4 A.','Ketma-ket ulashda tok bir xil, demak butun zanjirda I = 0,4 A.','Umumiy qarshilik: R = U / I = 24 / 0,4 = 60 Ω.','R = R₁ + R₂ dan: R₂ = R − R₁ = 60 − 20 = 40 Ω.','Tekshiruv: U₂ = 24 − 8 = 16 V; R₂ = 16 / 0,4 = 40 Ω ✓.','Javob: R₂ = 40 Ω.']},
+ {lvl:'hard',name:'Qiyin',text:'Yangi yil gulchambarida 20 ta bir xil lampochka ketma-ket ulangan. Har birining qarshiligi 110 Ω. Gulchambar 220 V li tarmoqqa ulandi. Har bir lampochkadagi kuchlanishni toping.',
+  given:['n = 20 ta','R₀ = 110 Ω (bitta lampochka)','U = 220 V'],find:'U₀ — ? (V), bitta lampochkada',ans:11,unit:'V',
+  sch:{U:'U = 220 V',items:[{t:'l',l:'110 Ω'},{t:'l',l:'110 Ω'},{t:'d'},{t:'l',l:'110 Ω'}]},
+  steps:['Umumiy qarshilik: R = 20 · 110 Ω = 2200 Ω.','Tok kuchi: I = U / R = 220 / 2200 = 0,1 A.','Bitta lampochkada: U₀ = I · R₀ = 0,1 A · 110 Ω = 11 V.','Tekshiruv: 20 · 11 V = 220 V = U ✓ (kuchlanish teng boʻlinadi).','Javob: U₀ = 11 V.']}
+];
+(function(){
+  const box=$('#probs');let solved=new Set();
+  const upd=()=>$('#solved').textContent=`(yechilgan: ${solved.size}/${PROBS.length})`;
+  PROBS.forEach((p,i)=>{
+    const d=document.createElement('div');d.className='card prob';
+    d.innerHTML=`<div class="head"><h3 style="margin:0">${i+1}-masala</h3><span class="lvl ${p.lvl}">${p.name}</span></div>
+      <p>${p.text}</p><div class="stage sch"></div>
+      <p style="margin:10px 0 2px"><b>Berilgan:</b> ${p.given.join(' · ')}</p>
+      <p style="margin:0"><b>Topish kerak:</b> ${p.find}</p>
+      <div class="ans"><input type="text" inputmode="decimal" autocomplete="off" placeholder="Javob" aria-label="${i+1}-masala javobi"><b>${p.unit}</b>
+        <button class="btn primary chk">Tekshirish</button><button class="btn show">Yechimni koʻrsat</button></div>
+      <div class="res"></div>
+      <div class="sol"><b>Yechim:</b><ol>${p.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div>`;
+    $('.sch',d).appendChild(scheme(p.sch));
+    const inp=$('input',d),res=$('.res',d);
+    const check=()=>{
+      const v=parseFloat(inp.value.replace(',','.').replace(/[^\d.\-]/g,''));
+      if(isNaN(v)){res.className='res no';res.textContent='Son kiriting.';return;}
+      if(Math.abs(v-p.ans)<=0.011){res.className='res ok';res.textContent='✅ Toʻgʻri!';solved.add(i);upd();}
+      else{res.className='res no';res.textContent='❌ Qayta urinib koʻr';}
+    };
+    $('.chk',d).onclick=check;inp.addEventListener('keydown',e=>{if(e.key==='Enter')check();});
+    $('.show',d).onclick=function(){const s=$('.sol',d);s.classList.toggle('show');this.textContent=s.classList.contains('show')?'Yechimni yashir':'Yechimni koʻrsat';};
+    box.appendChild(d);
+  });
+  upd();
+})();
+
+/* =====================================================
+   Amaliy qo'llanilish 1: gulchambar
+   ===================================================== */
+(function(){
+  const svg=$('#a1svg'),gW=el('g',{},svg),gP=el('g',{},svg),gE=el('g',{},svg),gT=el('g',{},svg);
+  const loop=new Loop([[60,210],[60,80],[580,80],[580,210]]);
+  const flow=new Flow(gE,loop,40);
+  const COL=['#ff5a5f','#ffc928','#2ecc71','#3fa7ff','#ff5a5f','#ffc928','#2ecc71','#3fa7ff'];
+  let burnt=-1;
+  function render(){
+    gW.innerHTML='';gP.innerHTML='';gT.innerHTML='';
+    el('path',{d:'M60 210 L60 80 L580 80 L580 210 Z','class':'wire'},gW);
+    COL.forEach((c,i)=>{
+      const x=125+i*56,on=burnt<0;
+      if(i===burnt){
+        el('rect',{x:x-26,y:70,width:52,height:20,fill:BG,style:'pointer-events:none'},gT);
+        el('circle',{cx:x-24,cy:80,r:5,fill:'#4a5578'},gT);el('circle',{cx:x+24,cy:80,r:5,fill:'#4a5578'},gT);
+      }
+      const g=el('g',{style:'cursor:pointer'},gP);
+      if(i===burnt){
+        el('circle',{cx:x,cy:36,r:19,fill:'#444',stroke:'#222','stroke-width':3},g);
+        el('path',{d:`M${x-9} ${27} L${x+9} ${45} M${x+9} ${27} L${x-9} ${45}`,stroke:'#ff8a8a','stroke-width':3},g);
+      }else{
+        if(on)el('circle',{cx:x,cy:80,r:34,fill:c,opacity:.35},g);
+        el('circle',{cx:x,cy:80,r:19,fill:c,'fill-opacity':on?1:.12,stroke:'#4a5578','stroke-width':3},g);
+      }
+      el('circle',{cx:x,cy:i===burnt?36:80,r:26,fill:'#fff','fill-opacity':0},g); // bosish maydoni
+      g.addEventListener('click',()=>{if(burnt<0){burnt=i;render();}});
+    });
+    el('rect',{x:30,y:150,width:60,height:70,rx:8,fill:'#263159'},gT);txt(gT,60,192,'220 V',17,'#fff');
+    flow.dim(burnt>=0);
+    const m=$('#a1msg');
+    if(burnt<0){m.className='info good';m.innerHTML='Hamma lampochka yonib turibdi. Zanjir yopiq. Biror lampochkani bos!';}
+    else{m.className='info bad';m.innerHTML=`<b>${burnt+1}-lampochka kuydi → butun gulchambar oʻchdi!</b> Chunki yoʻl bitta: kuygan lampochka zanjirni uzdi va tok hamma joyda toʻxtadi.`;}
+  }
+  $('#a1reset').onclick=()=>{burnt=-1;render();};
+  scenes.push({el:svg,update(dt){if(burnt<0)flow.step(dt,110);}});
+  render();
+})();
+
+/* =====================================================
+   Amaliy qo'llanilish 2: kalit va saqlagich
+   ===================================================== */
+(function(){
+  const svg=$('#a2svg'),gW=el('g',{},svg),gP=el('g',{},svg),gE=el('g',{},svg),gT=el('g',{},svg);
+  const loop=new Loop([[80,220],[80,60],[560,60],[560,220]]);
+  const flow=new Flow(gE,loop,38);
+  let key=true,fuse=true,short=false,blown=false;
+  const cur=()=>key&&fuse?2:0;
+  function render(){
+    if(key&&short&&fuse){fuse=false;blown=true;}
+    gW.innerHTML='';gP.innerHTML='';gT.innerHTML='';
+    el('path',{d:'M80 220 L80 60 L560 60 L560 220 Z','class':'wire'},gW);
+    // saqlagich
+    el('rect',{x:170,y:44,width:100,height:32,rx:14,fill:'#fff',stroke:'#4a5578','stroke-width':3},gP);
+    if(fuse)el('line',{x1:176,y1:60,x2:264,y2:60,stroke:'#d97706','stroke-width':3},gP);
+    else{el('line',{x1:176,y1:60,x2:205,y2:60,stroke:'#d97706','stroke-width':3},gP);el('line',{x1:235,y1:60,x2:264,y2:60,stroke:'#d97706','stroke-width':3},gP);
+      el('path',{d:'M212 50 L222 62 L214 62 L226 74',stroke:'#e0464c','stroke-width':3,fill:'none'},gP);}
+    txt(gP,220,100,'Saqlagich',16,'#5a6685');
+    // lampochka
+    const lit=cur()>0&&!short;
+    if(short){el('path',{d:'M375 60 V135 H485 V60',stroke:'#e0464c','stroke-width':6,fill:'none','stroke-dasharray':'2 0','stroke-linejoin':'round'},gP);txt(gP,430,158,'sim (qisqa tutashuv)',15,'#e0464c');}
+    bulb(gP,430,60,lit?1:0);
+    battery(gT,80,140,48,84);
+    sw(gT,320,220,key);
+    flow.dim(cur()===0);
+    const m=$('#a2msg');
+    if(blown&&!fuse){m.className='info bad';m.innerHTML='<b>Saqlagich kuydi!</b> Qisqa tutashuvda tok juda oshib ketdi (taxminan 20 A), ingichka sim erib, zanjirni uzdi. Shu tufayli simlar qizib, yongʻin chiqmadi. Yangi saqlagich qoʻy.';}
+    else if(!key){m.className='info';m.innerHTML='Kalit ochiq — zanjir uzilgan, tok yoʻq.';}
+    else{m.className='info good';m.innerHTML='Zanjir yopiq. Tok kuchi <b>2,00 A</b> (saqlagich 5 A gacha chidaydi). Kalit, saqlagich va lampochka <b>ketma-ket</b> ulangan.';}
+    $('#a2key').textContent=key?'Kalitni oʻchirish':'Kalitni ulash';
+    $('#a2short').textContent=short?'Qisqa tutashuvni olib tashla':'⚡ Qisqa tutashuv';
+  }
+  $('#a2key').onclick=()=>{key=!key;render();};
+  $('#a2short').onclick=()=>{short=!short;render();};
+  $('#a2fix').onclick=()=>{fuse=true;blown=false;short=false;render();};
+  scenes.push({el:svg,update(dt){flow.step(dt,cur()>0?130:0);}});
+  render();
+})();
+
+/* =====================================================
+   Amaliy qo'llanilish 3: ketma-ket batareyalar
+   ===================================================== */
+(function(){
+  const svg=$('#a3svg'),gW=el('g',{},svg),gP=el('g',{},svg),gE=el('g',{},svg),gT=el('g',{},svg);
+  // elektronlar: chap (“−”) dan yuqoriga, lampochka orqali oʻngga, pastga va batareyalar ichida chapga
+  const loop2=new Loop([[80,220],[80,60],[560,60],[560,220]]);
+  const flow=new Flow(gE,loop2,38);
+  let n=2,rev=false;
+  const U=()=>(rev&&n>=2)?(n-2)*1.5:n*1.5;
+  function render(){
+    if(n<2)rev=false;
+    gW.innerHTML='';gP.innerHTML='';gT.innerHTML='';
+    el('path',{d:'M80 220 L80 60 L560 60 L560 220 Z','class':'wire'},gW);
+    const u=U(),b=Math.max(0,Math.min(1,u/6));
+    bulb(gP,320,60,b);txt(gP,320,118,'lampochka (3 Ω)',15,'#5a6685');
+    const x0=320-n*42;
+    for(let i=0;i<n;i++){
+      const x=x0+i*84+42,r=rev&&i===1;
+      el('rect',{x:x-38,y:198,width:76,height:44,rx:8,fill:r?'#e0464c':'#263159'},gT);
+      txt(gT,x-22,230,r?'+':'−',28,'#fff');txt(gT,x+22,230,r?'−':'+',28,'#fff');txt(gT,x,191,'1,5 V',16,'#263159');
+    }
+    $('#a3rev').disabled=n<2;
+    $('#a3rev').textContent=rev?'↔ Teskari qoʻyilganini toʻgʻrila':'↔ Bittasini teskari qoʻy';
+    const parts=Array(n).fill('1,5').join(' + ');
+    const m=$('#a3msg');
+    if(rev&&n>=2){
+      m.className='info bad';
+      m.innerHTML=u>0?`Bitta batareya teskari qoʻyildi: u kuchlanishni <b>kamaytiradi</b>. U = ${n-2} · 1,5 = <b>${fmt(u,1)} V</b>. Lampochka xira yonadi.`
+        :`Bitta batareya teskari qoʻyildi: kuchlanishlar bir-birini yoʻq qildi. U = <b>0 V</b>, tok yoʻq. Pult ishlamaydi! Shuning uchun batareyani “+ / −” belgisiga qarab qoʻyish kerak.`;
+    }else{
+      m.className='info good';
+      m.innerHTML=`U = ${parts} = <b>${fmt(u,1)} V</b>. Tok kuchi I = U / R = ${fmt(u,1)} / 3 = <b>${fmt(u/3)} A</b>. Batareya koʻp boʻlsa, kuchlanish katta, lampochka yorqinroq.`;
+    }
+    flow.dim(u<=0);
+    $$('#a3count button').forEach(bt=>bt.classList.toggle('on',+bt.dataset.n===n));
+  }
+  const cnt=$('#a3count');
+  [1,2,3,4].forEach(k=>{const bt=document.createElement('button');bt.className='btn';bt.dataset.n=k;bt.textContent=k+' ta batareya';
+    bt.onclick=()=>{n=k;render();};cnt.appendChild(bt);});
+  $('#a3rev').onclick=()=>{rev=!rev;render();};
+  scenes.push({el:svg,update(dt){const u=U();flow.step(dt,u>0?30+25*u:0);}});
+  render();
+})();
+
+/* =====================================================
+   Mini-test
+   ===================================================== */
+(function(){
+  const Q=[
+    {q:'Ketma-ket ulangan zanjirda tok kuchi haqida qaysi gap toʻgʻri?',o:['Har bir iste’molchida har xil boʻladi','Tok faqat birinchi iste’molchidan oʻtadi','Hamma iste’molchida bir xil: I = I₁ = I₂'],a:2},
+    {q:'Gulchambardagi (ketma-ket ulangan) bitta lampochka kuyib qoldi. Nima boʻladi?',o:['Butun gulchambar oʻchadi','Faqat oʻsha lampochka oʻchadi','Qolgan lampochkalar yorqinroq yonadi'],a:0},
+    {q:'R₁ = 15 Ω va R₂ = 25 Ω ketma-ket ulangan. Umumiy qarshilik qancha?',o:['10 Ω','40 Ω','375 Ω'],a:1},
+    {q:'Ketma-ket ulangan rezistorlarda U₁ = 3 V, U₂ = 5 V. Umumiy kuchlanish U qancha?',o:['2 V','15 V','8 V'],a:2},
+    {q:'Zanjir kuchlanishi 12 V, umumiy qarshilik 24 Ω. Tok kuchi qancha?',o:['0,5 A','2 A','288 A'],a:0}
+  ];
+  const box=$('#quiz');
+  Q.forEach((q,i)=>{
+    const d=document.createElement('div');d.className='q';
+    d.innerHTML=`<p style="margin:0 0 6px"><b>${i+1}. ${q.q}</b></p>`+q.o.map((t,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}"><span>${t}</span></label>`).join('');
+    box.appendChild(d);
+  });
+  $('#qcheck').onclick=()=>{
+    let s=0,ans=0;
+    Q.forEach((q,i)=>{
+      const opts=$$(`input[name=q${i}]`);
+      opts.forEach((o,j)=>{const lab=o.parentElement;lab.classList.remove('right','wrong');
+        if(o.checked){ans++;if(j===q.a)lab.classList.add('right');else lab.classList.add('wrong');}
+        else if(j===q.a&&opts.some(x=>x.checked))lab.classList.add('right');});
+      const ch=opts.find(o=>o.checked);if(ch&&+ch.value===q.a)s++;
+    });
+    const sc=$('#qscore');sc.style.display='block';
+    const pts=s*2;
+    sc.innerHTML=`Natija: ${pts} / 10 ball<br><span style="font-size:18px;font-weight:600">${ans<Q.length?'Barcha savollarga javob ber. ':''}${pts===10?'🏆 Ajoyib! Mavzuni toʻliq tushundingiz.':pts>=6?'👍 Yaxshi! Xatolarni qayta koʻrib chiq.':'📚 Mavzuni yana bir bor takrorla: 1- va 2-boʻlimga qayt.'}</span>`;
+  };
+  $('#qreset').onclick=()=>{$$('#quiz input').forEach(o=>o.checked=false);$$('#quiz .opt').forEach(l=>l.classList.remove('right','wrong'));$('#qscore').style.display='none';};
+})();
+
+/* ---------- boʻlimlar orasida oʻtish ---------- */
+function showTab(n){
+  $$('.sec').forEach(s=>s.classList.toggle('on',s.id==='sec'+n));
+  $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==n));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$$('#tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.t)));
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.go)));
+</script>
+</body>
+</html>
